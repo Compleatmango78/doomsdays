@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Yıllar Aysucuk! 🚀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Sayfa Düzeni */
+        .slide {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Başlıklar ve Metinler */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.4);
+            font-weight: 800;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: #e0e0e0;
+        }
+
+        .poem {
+            font-style: italic;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #ffd166;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            border-left: 4px solid #ff416c;
+            padding-left: 20px;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        /* Buton Stilleri */
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        /* Fotoğraf Galeri Alanı (3. Sayfa) */
+        .gallery {
+            display: flex;
+            gap: 25px;
+            max-width: 1000px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            width: 280px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .photo-card .img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #333;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #888;
+            overflow: hidden;
+        }
+        
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-card span {
+            font-size: 1rem;
+            color: #eee;
+            display: block;
+            min-height: 40px;
+        }
+        
+        /* Yıldız Arkaplanı */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <!-- 1. SAYFA -->
+    <div class="slide active" id="slide1">
+        <h1>Merhaba Aysucuk, <br>Şov başlasın mı?</h1>
+        <button class="btn" onclick="nextSlide(2)">Hadi uzaya çıkalım 🚀</button>
+    </div>
+
+    <!-- 2. SAYFA -->
+    <div class="slide" id="slide2">
+        <div class="poem">
+            "Gökyüzünde yıldızlar parlar senin için,<br>
+            İyi ki doğdun, iyi ki varsın Aysu'm.<br>
+            Bu dünya seninle güzel, seninle serin,<br>
+            Yeni yaşın kutlu olsun canım benim."
+        </div>
+        <p>
+            Seninle geçen her an, bir yıldızın parlaması gibi kıymetli. 
+            Bugün senin günün ve biz bu yolculukta sadece senin mutluluğunu hedefliyoruz. 
+            Yeni yaşında tüm hayallerin gerçek olsun!
+        </p>
+        <button class="btn" onclick="nextSlide(3)">Parti devam ediyor 🎉</button>
+    </div>
+
+    <!-- 3. SAYFA -->
+    <div class="slide" id="slide3">
+        <h1>Anılarımız ✨</h1>
+        <div class="gallery">
+            <div class="photo-card">
+                <div class="img-placeholder">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400" alt="Anı 1">
+                </div>
+                <span>İlk fotoğrafın açıklaması buraya gelecek.</span>
+            </div>
+            <div class="photo-card">
+                <div class="img-placeholder">
+                    <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?w=400" alt="Anı 2">
+                </div>
+                <span>İkinci tatlı anımız için kısa bir metin.</span>
+            </div>
+            <div class="photo-card">
+                <div class="img-placeholder">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400" alt="Anı 3">
+                </div>
+                <span>Beraber güldüğümüz o günlerden biri...</span>
+            </div>
+        </div>
+        <button class="btn" onclick="alert('Doğum günün kutlu olsun Aysu! ❤️')">dünya buradan ne kadar güzel 🌍</button>
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            document.querySelector('.slide.active').classList.remove('active');
+            document.getElementById('slide' + slideNumber).classList.add('active');
+        }
+
+        // Basit bir yıldız efekti ekleyelim
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = 'white';
+            star.style.opacity = Math.random();
+            star.style.borderRadius = '50%';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
